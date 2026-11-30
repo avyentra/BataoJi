@@ -1,0 +1,22 @@
+name = "bataoji"
+main = "worker.js"
+compatibility_date = "2026-11-29"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+[assets]
+directory = "./public"
+binding = "ASSETS"
+html_handling = "none"
+run_worker_first = ["/api/*", "/robots.txt", "/sitemap.xml", "/ads.txt"]
+[[d1_databases]]
+binding = "DB"
+database_name = "bataoji"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+[vars]
+SITE_URL = ""
+CONTACT_EMAIL = ""
+GEMINI_MODEL = ""
+GROQ_MODEL = ""
+AI_DAILY_BATCH_LIMIT = "4"
+[triggers]
+crons = ["0 */6 * * *"]
