@@ -6,8 +6,8 @@ const run = (...args) => execFileSync(cli,['--no-install','wrangler',...args],{s
 const list = () => JSON.parse(execFileSync(cli,['--no-install','wrangler','d1','list','--json'],{encoding:'utf8',env:{...process.env,CI:'true'}}));
 const config=readFileSync('wrangler.toml','utf8');
 if(!/^SITE_URL\s*=\s*""\s*$/m.test(config))throw Error('This command is for noindex staging only.');
-let db=list().find(x=>x.name==='bataoji');
-if(!db){run('d1','create','bataoji','--update-config=false');db=list().find(x=>x.name==='bataoji');}
+const db=list().find(x=>x.name==='bataoji');
+if(!db)throw Error('The existing bataoji D1 database was not found in the selected Cloudflare account.');
 const id=db?.uuid??db?.id;
 if(!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id||''))throw Error('D1 ID not resolved');
 const existing=config.match(/^database_id\s*=\s*"([^"]+)"\s*$/m)?.[1];
