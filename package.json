@@ -10,9 +10,10 @@
     "test": "node --test test.mjs worker.test.mjs",
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
-    "migrate": "wrangler d1 migrations apply bataoji --remote"
+    "migrate": "wrangler d1 migrations apply bataoji --remote",
+    "deploy:staging": "npm test && node scripts/deploy-staging.mjs"
   },
   "devDependencies": {
-    "wrangler": "^4.0.0"
+    "wrangler": "^4.45.0"
   }
 }
