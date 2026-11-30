@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {seeds,procedural,validAI} from './engine.js';
+test('seed questions have four distinct options and valid answer',()=>{for(const q of seeds){assert.equal(q.options.length,4);assert.equal(new Set(q.options).size,4);assert.ok(q.answer>=0&&q.answer<4)}});
+test('500 generated practice questions per category',()=>{for(let m=0;m<4;m++){let ids=new Set();for(let n=0;n<500;n++){let q=procedural(m,n);assert.ok(q.options[q.answer]);assert.equal(new Set(q.options).size,4);ids.add(q.id)}assert.equal(ids.size,500)}});
+test('AI format validation',()=>{assert.equal(validAI(0,{question:'abc'}),null);assert.ok(validAI(0,{question:'भारत में कौन सा राष्ट्रीय पक्षी है?',options:['मोर','कबूतर','गौरैया','तोता'],answerIndex:0,explanation:'मोर'}));});

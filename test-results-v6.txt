@@ -1,0 +1,42 @@
+
+> bataoji@5.0.0 test
+> node --test test.mjs worker.test.mjs
+
+TAP version 13
+# Subtest: seed questions have four distinct options and valid answer
+ok 1 - seed questions have four distinct options and valid answer
+  ---
+  duration_ms: 0.749538
+  type: 'test'
+  ...
+# Subtest: 500 generated practice questions per category
+ok 2 - 500 generated practice questions per category
+  ---
+  duration_ms: 17.865423
+  type: 'test'
+  ...
+# Subtest: AI format validation
+ok 3 - AI format validation
+  ---
+  duration_ms: 0.253652
+  type: 'test'
+  ...
+# (node:3268) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Worker API endless session, server scoring, idempotency, isolation and SEO
+ok 4 - Worker API endless session, server scoring, idempotency, isolation and SEO
+  ---
+  duration_ms: 145.61719
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 203.578753
+
+V6: local HTTP 200, desktop markup found; Chromium blocked localhost with ERR_BLOCKED_BY_ADMINISTRATOR. No rendered screenshot or pixel-match certification.
