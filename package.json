@@ -1,0 +1,18 @@
+{
+  "name": "bataoji",
+  "version": "6.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test.mjs worker.test.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "migrate": "wrangler d1 migrations apply bataoji --remote"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
